@@ -2535,6 +2535,16 @@ window.parsedMarketData.push({
     isStatic: true, isUS: true 
 });
 window.parsedMarketData.push({ 
+    symbol: 'ENGS', name: 'Energys Group Ltd', price: 3.86, change: 0.00, prevClose: 3.86, 
+    open: 3.86, high: 3.86, low: 3.86, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '3.86', amplitudeStr: '0.00%',
+    high52: 3.86, low52: 3.86, historyHigh: 3.86, historyLow: 3.86, lotSize: '1股', lotSizeVal: 1,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isUS: true 
+});
+window.parsedMarketData.push({ 
     symbol: '00326', name: '中國星集團', price: 7.77, change: 0.000, prevClose: 7.77, 
     open: 7.77, high: 7.77, low: 7.77, volume: 11539000, volumeStr: '1153.9萬', turnoverAmount: '7085.87萬', 
     marketCap: '153.02億', totalShares: '24.29億', circulatingShares: '24.29億', circulatingValue: '153.02億',
@@ -2711,6 +2721,17 @@ window.parsedMarketData.push({
 });
 
 window.parsedMarketData.push({ 
+    symbol: '00992', name: '聯想集團', price: 25.76, change: 0.00, prevClose: 25.76, 
+    open: 25.76, high: 25.76, low: 25.76, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '25.76', amplitudeStr: '0.00%',
+    high52: 25.76, low52: 25.76, historyHigh: 25.76, historyLow: 25.76, lotSize: '2000股', lotSizeVal: 2000,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isHK: true 
+});
+
+window.parsedMarketData.push({ 
     symbol: 'INTC', name: '英特爾', price: 95.00, change: 0.00, prevClose: 95.00, 
     open: 95.00, high: 95.00, low: 95.00, volume: 0, volumeStr: '0', turnoverAmount: '0', 
     marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
@@ -2719,6 +2740,17 @@ window.parsedMarketData.push({
     high52: 95.00, low52: 95.00, historyHigh: 95.00, historyLow: 95.00, lotSize: '1股', lotSizeVal: 1,
     beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
     isStatic: false, isUS: true 
+});
+
+window.parsedMarketData.push({ 
+    symbol: 'BMGL', name: 'Basel Medical Group Ltd', price: 3.80, change: 0.00, prevClose: 3.80, 
+    open: 3.80, high: 3.80, low: 3.80, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '3.80', amplitudeStr: '0.00%',
+    high52: 3.80, low52: 3.80, historyHigh: 3.80, historyLow: 3.80, lotSize: '1股', lotSizeVal: 1,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isUS: true 
 });
 
 rawMarketData.trim().split('\n').forEach(line => {
