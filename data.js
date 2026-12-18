@@ -2732,6 +2732,17 @@ window.parsedMarketData.push({
 });
 
 window.parsedMarketData.push({ 
+    symbol: '03986', name: '兆易創新', price: 261.00, change: 0.00, prevClose: 261.00, 
+    open: 261.00, high: 261.00, low: 261.00, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '261.00', amplitudeStr: '0.00%',
+    high52: 261.00, low52: 261.00, historyHigh: 261.00, historyLow: 261.00, lotSize: '100股', lotSizeVal: 100,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isHK: true 
+});
+
+window.parsedMarketData.push({ 
     symbol: 'INTC', name: '英特爾', price: 95.00, change: 0.00, prevClose: 95.00, 
     open: 95.00, high: 95.00, low: 95.00, volume: 0, volumeStr: '0', turnoverAmount: '0', 
     marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
@@ -2749,6 +2760,17 @@ window.parsedMarketData.push({
     peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
     turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '3.80', amplitudeStr: '0.00%',
     high52: 3.80, low52: 3.80, historyHigh: 3.80, historyLow: 3.80, lotSize: '1股', lotSizeVal: 1,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isUS: true 
+});
+
+window.parsedMarketData.push({ 
+    symbol: 'TROO', name: '盟軍集團', price: 4.200, change: 0.00, prevClose: 4.200, 
+    open: 4.200, high: 4.200, low: 4.200, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '4.200', amplitudeStr: '0.00%',
+    high52: 4.200, low52: 4.200, historyHigh: 4.200, historyLow: 4.200, lotSize: '1股', lotSizeVal: 1,
     beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
     isStatic: true, isUS: true 
 });
