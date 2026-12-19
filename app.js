@@ -282,7 +282,7 @@ window.filterPriceMgrDropdown = function (query) {
 
     const stocks = state.marketData.filter(s => !s.isIndex);
     const filtered = stocks.filter(s =>
-        s.symbol.includes(searchWord) ||
+        s.symbol.toLowerCase().includes(searchWord.toLowerCase()) ||
         s.name.toLowerCase().includes(searchWord.toLowerCase())
     );
 
@@ -487,12 +487,13 @@ function processOrderExecution(order, execPrice) {
     let totalProceeds = twdValue - fee - tax;
     order.fee = fee; order.tax = tax;
 
-    let __y = "2026";
-    let __m = "04";
-    let __d = "23";
-    let __h = "14";
-    let __min = "58";
-    let __s = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+    let __now = new Date();
+    let __y = String(__now.getFullYear());
+    let __m = String(__now.getMonth() + 1).padStart(2, '0');
+    let __d = String(__now.getDate()).padStart(2, '0');
+    let __h = String(__now.getHours()).padStart(2, '0');
+    let __min = String(__now.getMinutes()).padStart(2, '0');
+    let __s = String(__now.getSeconds()).padStart(2, '0');
     let fullTimeStr = `${__y}/${__m}/${__d} ${__h}:${__min}:${__s}`;
 
     // Find corresponding position based on marginType
@@ -626,10 +627,10 @@ function submitOrder(tradeParams, isTriggeredBySmart = false) {
     }
 
     const now = new Date();
-    const realDate = now.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    const realDate = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
     const h = String(now.getHours()).padStart(2, '0');
     const m = String(now.getMinutes()).padStart(2, '0');
-    const s = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
     const realTime = `${h}:${m}:${s}`;
     const orderTimeStr = `${realDate} ${realTime}`;
 
@@ -1373,7 +1374,7 @@ function renderSelectionPage() {
     let stocks = state.marketData.filter(s => !s.isIndex);
 
     if (q) {
-        stocks = stocks.filter(s => s.symbol.includes(q) || s.name.toLowerCase().includes(q) || (s.sector && s.sector.includes(q)) || (s.tags && s.tags.some(t => t.includes(q))));
+        stocks = stocks.filter(s => s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || (s.sector && s.sector.toLowerCase().includes(q)) || (s.tags && s.tags.some(t => t.toLowerCase().includes(q))));
     } else {
         stocks = stocks.slice(0, 30); // Top 30 default
     }
@@ -2650,7 +2651,8 @@ function renderPortfolioPage() {
                 let marketName = ((typeof stockO !== 'undefined' && stockO && stockO.isUS) || (typeof stockH !== 'undefined' && stockH && stockH.isUS)) ? '美國' : (isHKLine ? '香港' : '台灣');
                 let currencyName = ((typeof stockO !== 'undefined' && stockO && stockO.isUS) || (typeof stockH !== 'undefined' && stockH && stockH.isUS)) ? '美金' : (isHKLine ? '港幣' : '台幣');
 
-                let execTime = h.time || "2026/04/23 14:58:" + String(Math.floor(Math.random() * 60)).padStart(2, '0');
+                let __fallbackNow = new Date();
+                let execTime = h.time || `${__fallbackNow.getFullYear()}/${String(__fallbackNow.getMonth() + 1).padStart(2, '0')}/${String(__fallbackNow.getDate()).padStart(2, '0')} ${String(__fallbackNow.getHours()).padStart(2, '0')}:${String(__fallbackNow.getMinutes()).padStart(2, '0')}:${String(__fallbackNow.getSeconds()).padStart(2, '0')}`;
 
 
                 tradesContent += `
@@ -3143,7 +3145,7 @@ function buildTradePage() {
                     <label class="form-label">搜尋標的 (輸入代號或名稱)</label>
                     <input type="text" id="trade-search" class="form-control" placeholder="例如: 2330 或 台積電" value="${tradeState.searchQuery}" style="margin-bottom:8px; border-color:var(--accent-blue);">
                     <select id="trade-symbol" class="form-control" style="background:var(--bg-input);">
-                        ${state.marketData.filter(s => !s.isIndex && (s.symbol.includes(tradeState.searchQuery) || s.name.includes(tradeState.searchQuery)))
+                        ${state.marketData.filter(s => !s.isIndex && (s.symbol.toLowerCase().includes(tradeState.searchQuery.toLowerCase()) || s.name.toLowerCase().includes(tradeState.searchQuery.toLowerCase())))
                 .map(s => `<option value="${s.symbol}" ${s.symbol === tradeState.symbol ? 'selected' : ''}>${s.symbol} ${s.name} ${s.isUS ? '(US)' : (s.isUS ? '(US)' : (s.isHK ? '(HK)' : ''))}</option>`)
                 .join('') || '<option disabled>查對相符股票</option>'}
                     </select>
@@ -3258,7 +3260,7 @@ function buildTradePage() {
         container.querySelector('#trade-search').oninput = (e) => {
             tradeState.searchQuery = e.target.value;
             // Auto-select first result if current symbol is filtered out
-            const filtered = state.marketData.filter(s => !s.isIndex && (s.symbol.includes(tradeState.searchQuery) || s.name.includes(tradeState.searchQuery)));
+            const filtered = state.marketData.filter(s => !s.isIndex && (s.symbol.toLowerCase().includes(tradeState.searchQuery.toLowerCase()) || s.name.toLowerCase().includes(tradeState.searchQuery.toLowerCase())));
             if (filtered.length > 0 && !filtered.some(s => s.symbol === tradeState.symbol)) {
                 tradeState.symbol = filtered[0].symbol;
                 state.lastTradeSymbol = tradeState.symbol;
